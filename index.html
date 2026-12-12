@@ -1,3 +1,87 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="开弓：从伙房借弓到封帅大比，六十关古风射箭历练。"><title>开弓 · 一箭入营</title><link rel="preload" href="fonts/kaigong-title.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:KaigongDisplay;src:url("fonts/kaigong-title.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:linear-gradient(0deg,#172333ee,#17233355),url('art/camp-autumn-v2.webp') center/cover;color:#fff8e9;display:grid;place-items:center;font:16px/1.8 system-ui}main{text-align:center;max-width:480px;padding:32px}h1{font:400 clamp(80px,22vw,112px)/1.2 KaigongDisplay,serif;letter-spacing:12px;margin:12px 0 20px;text-indent:12px;text-shadow:0 3px 18px #0006}main>p{font:400 21px/1.7 KaigongDisplay,serif}main>p:first-child{font-size:19px;letter-spacing:4px}p{color:#e0d7c8}a{font:400 24px/1.5 KaigongDisplay,serif;display:block;margin:14px 0;padding:14px;background:#ad5c45;color:white;text-decoration:none;border-radius:6px}a.secondary{font-size:19px;background:#ffffff16;border:1px solid #ffffff55}small{font-size:12px;color:#d3ccc3}.credits{margin-top:24px;font-size:12px;color:#ded3c3}.credits a{font:inherit;display:inline;padding:0;background:none;color:inherit;text-decoration:underline}
-.visit-stats{font:12px/1.8 system-ui;margin:12px auto 6px;max-width:440px;text-align:center}.visit-stats summary{flex-direction:column;gap:2px;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;color:inherit;list-style:none}.visit-stats summary:before{content:none}.visit-stats p{font:11px/1.8 system-ui;margin:4px 0 12px;color:inherit;opacity:.85}
-</style><main><p>六十关 · 军营历练</p><h1>开弓</h1><p>从伙房借弓，到封帅校场。</p><a id="enter-game" href="camp.html">开始历练 →</a><a class="secondary" href="trial.html">三分钟试射 · 和朋友同题较量</a><a class="secondary" href="archive.html">人物 · 三个存档 · 我的收藏</a><small>手机、电脑均可玩。进度保存在当前浏览器。<br>建议在同一浏览器打开这个固定网址。</small><footer class="credits">制作：赛博小熊猫 Loki <span>·</span> <a href="https://github.com/loki2046-mao/kaigong" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a></footer></main></html><script defer src="boot.2f99f4cba7aa.js" data-game-entry="home.8d0a7cae37b2.mjs" data-extra-entry="visit-stats.5d44aea5e2a4.mjs"></script>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="开弓，从伙房借弓到封帅大比，六十关古风射箭历练。">
+<meta name="theme-color" content="#15292b">
+<title>开弓 · 一箭入营</title>
+<link rel="preload" href="fonts/kaigong-title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kaigong-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="decree-fonts.css">
+<link rel="stylesheet" href="court-home.css?v=feideng">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="motifs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cornice" viewBox="0 0 88 88">
+    <path fill="none" stroke="currentColor" d="M1 88V30h12V13h17V1h58M6 68V35h12V18h17V6h33M1 25V1h24M6 21V6h15"/>
+    <path fill="currentColor" d="M29 36l7-7 7 7-7 7zM34 14l15-2-15-2zM14 34l-2 15-2-15z"/>
+  </symbol>
+  <symbol id="flourish" viewBox="0 0 80 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.15">
+      <path d="M4 12h63m-51 0 10-7h20l9 7-9 7H26L16 12ZM3 12l7-4 6 4-6 4-7-4Z"/>
+      <path d="m42 12-7-4-7 4 7 4 7-4Zm13 0 5-4h12m-17 4 5 4h12"/>
+    </g>
+  </symbol>
+  <symbol id="petal" viewBox="0 0 28 23">
+    <path fill="currentColor" d="M12 21C11 16 6 12 2 9Q5 3 13 1L14 6 16 1Q22 2 26 8C20 11 16 15 15 19L14 23Z"/>
+  </symbol>
+</svg>
+<main>
+  <div class="field" aria-hidden="true">
+    <div class="sun"></div><div class="shade"></div>
+    <div class="hero"><div class="warrior"></div></div>
+    <svg class="leaf l1" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <svg class="leaf l2" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <svg class="leaf l3" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <svg class="leaf l4" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <svg class="leaf l5" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <svg class="leaf l6" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <svg class="leaf l7" viewBox="0 0 28 23"><use href="#petal"/></svg>
+    <div class="vignette"></div>
+  </div>
+  <div class="frame" aria-hidden="true">
+    <svg><use href="#cornice"/></svg><svg><use href="#cornice"/></svg>
+    <svg><use href="#cornice"/></svg><svg><use href="#cornice"/></svg>
+  </div>
+  <div class="folio">
+    <header>
+      <p class="verses">十二回<span></span>六十关</p>
+      <div class="mark">
+        <h1><span>开</span><span>弓</span></h1>
+        <div class="seal" aria-label="一箭入营"><span>一<br>箭</span><span>入<br>营</span></div>
+      </div>
+      <p class="story">从伙房借弓，到边关授赏。</p>
+    </header>
+    <nav aria-label="选择玩法">
+      <div class="lacquer">
+        <svg class="filigree" aria-hidden="true"><use href="#flourish"/></svg>
+        <a id="enter-game" href="camp.html">开始历练</a>
+        <svg class="filigree" aria-hidden="true"><use href="#flourish"/></svg>
+      </div>
+      <div class="other">
+        <a href="lantern.html" class="night"><div>飞灯擂<small>一箭双响</small></div></a>
+        <a href="trial.html">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h18M7 29h18M9 3v4c0 5 4 6 7 9-3 3-7 4-7 9v4m14-26v4c0 5-4 6-7 9 3 3 7 4 7 9v4"/><path d="M12 8h8l-4 5zm0 18 4-4 4 4z" fill="currentColor"/></svg>
+          <div>三分钟试射<small>和朋友同题较量</small></div>
+        </a>
+        <a href="expedition.html">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 18h22l5-7M5 18 3 7h21l-2 11m-8-11v11m-6-11 2 11m10-11-2 11M3 12h20"/><circle cx="14" cy="23" r="6"/><path d="M8 23h12m-6-6v12m-4-10 8 8m0-8-8 8"/></svg>
+          <div>夜护粮车<small>选打法，护粮归营</small></div>
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div class="foot">
+    <details class="note">
+      <summary>存档与访问说明</summary>
+      <div class="paper">
+        <p>手机、电脑均可玩。进度保存在当前浏览器。建议在同一浏览器打开这个固定网址。</p>
+        <footer class="credits">制作 · 赛博小熊猫 Loki <span>·</span> <a href="https://github.com/loki2046-mao/kaigong" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a></footer>
+      </div>
+    </details>
+    <p>赛博小熊猫 Loki</p>
+  </div>
+</main>
+<script defer src="boot.2f99f4cba7aa.js" data-game-entry="home.70aa8d578e66.mjs" data-extra-entry="visit-stats.76e73f241309.mjs"></script>
+</body></html>

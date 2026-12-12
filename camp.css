@@ -108,3 +108,64 @@ header>a:first-child,.heading h1,#title,#draw,#next,#reward-name,#chapter-result
 .gear-list{display:grid;gap:6px}#share-image{min-height:44px;margin-left:8px}
 @media(max-width:360px){header>a[href="archive.html#journey"]{display:none}header>a:not(:first-child),header button{min-width:44px;min-height:44px}}
 .dialog-heading{position:sticky;top:-22px;padding:6px 0;background:#202a35;z-index:3}@media(max-width:780px){.dialog-heading{top:-16px}#memory-line{font-size:20px}}
+
+/* V7. Keep the arena clear while the next job begins. */
+.credits .save-notice summary{cursor:pointer;color:#e7c98c;min-height:0;padding:0;font:inherit}
+.credits .save-notice[open] p.save-region-note{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);width:min(400px,92vw);background:#202a35;border:1px solid #b59d6c;padding:14px;z-index:22;color:#fff1d6;opacity:1!important;text-align:left!important;box-shadow:0 10px 36px #1119}
+.arena:has(#loot-toast:not([hidden])) .heading>div{visibility:hidden}
+.arena #loot-toast{left:14px;top:14px;right:auto;max-width:calc(100% - 125px);line-height:1.4}
+#route-choice{gap:8px;margin:4px 0 6px;max-width:480px}
+#route-choice button{flex:1;padding:4px;min-height:38px;color:#d8d2bf;background:#283641;letter-spacing:.02em;border:1px solid #927e5c;border-radius:3px;font:16px/1.2 var(--display-font)}
+#route-choice button[aria-pressed=true]{color:#fff3d1;background:#91452f;border-color:#e2ba76;box-shadow:inset 0 0 0 2px #91452f,inset 0 0 0 3px #e4b76b70}
+body[data-lesson]:not([data-lesson=""]) .panel:has(#next[hidden]) #receipt{display:none}
+body[data-lesson]:not([data-lesson=""]) #route-choice{max-width:460px}
+@media(max-width:780px){
+ .arena #loot-toast{top:9px;left:8px;max-width:calc(100% - 82px);font-size:11px;padding:5px 7px}
+ #route-choice button{font-size:clamp(14px,4.1vw,17px);min-height:42px}
+ .panel,body:has(#route-choice[hidden]) .panel{min-height:0;height:auto}
+ body:has(#route-choice[hidden]) .panel{height:auto}
+ .credits{line-height:1.35}
+ #field-cue{top:55px;max-width:90%;padding:4px 9px}
+}
+@media(max-width:600px) and (max-height:720px){
+ main{padding:2px 6px max(3px,env(safe-area-inset-bottom))}
+ header{padding:0;margin:0 0 3px;min-height:44px}
+ .panel,body:has(#route-choice[hidden]) .panel{padding:4px 9px 0;height:auto}
+ body:has(#route-choice[hidden]) .panel{height:auto}
+ #route-choice button{min-height:39px}
+ #route-choice{margin:3px 0}
+ #aim .aim-readout{margin:2px 0 6px;min-height:20px}
+ #draw{min-height:46px;margin-top:5px}
+ .panel .secondary{min-height:32px;margin:0}
+ .arena #companions{padding:1px 4px}
+ .arena .heading{padding:5px 9px!important;min-height:46px}
+ .arena .heading h1{margin:0}
+ .arena #loot-toast{top:5px}
+ .arena #field-cue{top:49px;padding:3px 6px;right:8px}
+ .panel #mission-details:not([open]){top:0}
+ .panel #mission-details summary{min-height:26px}
+ .panel .meter-scale{margin-bottom:3px}
+ .credits{gap:1px 3px;padding-top:2px}
+}
+@media(min-width:601px) and (max-height:680px){
+ .arena #companions{position:static;flex:none;flex-direction:row;justify-content:space-evenly;gap:4px;background:#222c37;border-top:1px solid #b5a58555}
+ .arena #companions button{flex:1;justify-content:center;background:transparent;border:0;padding:0;min-height:40px}
+ .arena #companions button>span:first-child{width:23px;height:32px}
+ .arena>#npc-invite:not([open]){display:none}
+ .arena .heading{padding:8px 14px!important;min-height:48px}
+ .arena .heading h1{font-size:18px;margin:0}
+ .arena #loot-toast{top:8px;left:10px;padding:5px 8px;font-size:12px}
+ .arena #field-cue{top:45px;right:12px;padding:3px 7px;font-size:14px}
+}
+@media(min-width:600px) and (max-height:560px){
+ main{padding:4px 10px;grid-template-rows:44px minmax(0,1fr) 24px;gap:4px 10px}
+ .panel,body:has(#route-choice[hidden]) .panel,body[data-play-state=result] .panel{height:100%;min-height:0;padding:8px 10px}
+ #route-choice button{font-size:14px}
+ #draw{min-height:48px}
+ .credits{padding:0;align-content:center}
+ .panel .secondary{margin:0}
+ #aim .aim-readout{margin:3px 0 8px;min-height:22px}
+}
+.arena #loot-toast{white-space:pre-line}
+#first-precision{min-height:42px;background:#263945;color:#f8dfaa;border:1px solid #bca36c}
+#first-precision[aria-pressed=true]{background:#91452f}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1e2b">
+<title>开弓 · 飞灯擂</title>
+<link rel="stylesheet" href="decree-fonts.css">
+<link rel="stylesheet" href="lantern.css">
+</head>
+<body data-mode="home">
+<div class="festival" aria-hidden="true"><div class="moon"></div><div id="sky"></div></div>
+<main>
+  <header>
+    <a class="quiet" href="index.html" id="back">‹ 回营</a>
+    <button id="pause" class="quiet" hidden>暂停</button>
+    <div id="brand">开弓 <b>◆</b> 上元夜</div>
+    <div id="wave" hidden></div>
+    <button class="quiet" id="mute">声音开</button>
+  </header>
+  <section id="home">
+    <div class="mast">
+      <p class="kicker">校 场 夜 试</p>
+      <h1>飞灯擂</h1>
+      <p class="verse">守住金线，三破灯王夺魁</p>
+    </div>
+    <div class="display">
+      <canvas id="examples" aria-hidden="true"></canvas>
+      <div class="labels">
+        <span>朱灯<small>点破得分</small></span>
+        <span>金灯<small>引爆周围朱灯</small></span>
+        <span>墨灯<small>误中扣命</small></span>
+      </div>
+    </div>
+    <div class="actions">
+      <p class="tip">轻点飞灯，或按住拖动，串起两盏再松手</p>
+      <div class="switch" role="group" aria-label="选择难度">
+        <button id="regular" aria-pressed="true">初试 <span>三命</span></button>
+        <button id="hard" aria-pressed="false">绝境 <span>一命加速</span></button>
+      </div>
+      <button class="lacquer" id="start">登 擂</button>
+      <div class="tail"><span id="best"></span><button id="rules">玩法详解 ›</button></div>
+      <details class="lantern-note"><summary>本机成绩与访问说明</summary><div class="credits"><p>飞灯擂每日最佳仅保存在本浏览器，不随主线存档导出。</p></div></details>
+    </div>
+  </section>
+  <section id="arena" hidden>
+    <div id="hud">
+      <div class="stat"><small>本局得分</small><strong id="score">0</strong></div>
+      <div class="stat center"><small id="streakLabel">连中</small><strong id="combo">0</strong></div>
+      <div class="stat right"><small id="hpLabel">余命</small><div id="hearts" role="img"></div></div>
+    </div>
+    <div id="field">
+      <canvas id="game" aria-label="飞灯擂，点灯或按住拖动，松手出击"></canvas>
+      <div id="goal"></div>
+      <div id="line" aria-hidden="true"></div>
+      <div id="feedback" role="status"></div>
+    </div>
+    <footer>
+      <div><div id="guide"></div><small id="hint"></small></div>
+      <button id="focus" disabled><span id="focusName">凝神</span><div id="meter"></div></button>
+    </footer>
+  </section>
+  <section id="shade" hidden>
+    <div class="panel" role="dialog" aria-labelledby="dialogName" aria-modal="true">
+      <p class="kicker" id="sub"></p>
+      <h2 id="dialogName"></h2>
+      <div id="message"></div>
+      <div id="options"></div>
+    </div>
+  </section>
+</main>
+<noscript>请启用浏览器脚本后再进入校场。</noscript>
+<script defer src="boot.2f99f4cba7aa.js" data-game-entry="lantern.ca5411d0bfa7.mjs" data-extra-entry="visit-stats.76e73f241309.mjs"></script>
+</body>
+</html>

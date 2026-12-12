@@ -1,0 +1,82 @@
+/* 试射、训练场、出征共用校场的配色和字样，保留各自的规则和操作区。 */
+@font-face{font-family:KaigongTitle;src:url("fonts/kaigong-title.woff2") format("woff2");font-display:swap}
+body{--darkwood:#172e2d;--gold:#e5c68b;--brush:KaigongDisplay,STKaiti,KaiTi,serif;--cut:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+body.duel{background:linear-gradient(180deg,#0c201fc9,#132a2ac7 19%,#0e2322ef 71%),url('art/camp-winter-v4.webp') center/cover fixed;min-height:100dvh;color:#fff1d3}
+.duel main{padding:max(16px,env(safe-area-inset-top)) 5vw max(28px,env(safe-area-inset-bottom));max-width:calc(745px + 10vw)}
+.duel nav{font:400 clamp(15px,2.8vw,19px)/1.3 var(--brush);border-color:#eec8886b;padding-bottom:10px}
+.duel nav a:first-child,.field-training>main>header>a:first-child{font:400 34px/1 KaigongTitle,var(--brush);color:#fff0d1}
+.duel .eyebrow{font:400 16px/1.3 var(--brush);letter-spacing:.15em;display:flex;align-items:center;gap:10px;color:#ffde9c;margin:clamp(22px,5vh,52px) 0 0}
+.duel .eyebrow:before{content:'';width:7px;height:7px;background:#f1ca7e;transform:rotate(45deg);outline:1px solid #dec18a;outline-offset:2px;margin:0 3px}
+.duel h1{font-size:clamp(42px,12vw,70px);margin:6px 0;letter-spacing:.06em;text-shadow:0 4px 12px #1d231d}
+.duel .intro{font:400 19px/1.3 var(--brush);margin:6px 0;color:#f1e8cb}
+.duel .trial-card{background:linear-gradient(115deg,#f5eace,#efd9ad);border:1px solid #e5c181;outline:1px solid #93693380;outline-offset:-6px;color:#572d20;padding:clamp(18px,4vw,30px);margin:clamp(17px,3.2vh,32px) 0}
+.duel .trial-card small{color:#853522;font:400 17px var(--brush);letter-spacing:.07em}
+.duel .trial-card p{margin:0;color:#534837;line-height:1.65}
+.duel .trial-card h2{font-size:clamp(24px,6vw,33px);line-height:1.25;color:#182f2c}
+.duel .trial-card .primary{padding:11px 20px;font-size:22px}
+.duel label,.duel section:not(.trial-card)>h2{font:400 22px/1.25 var(--brush);color:#ffe4af}
+.duel section:not(.trial-card)>h2{margin:24px 0 8px}
+.duel input{background:#0a1f1ed9;border:1px solid #b0915c;color:#fff1d4}
+.duel input::placeholder{color:#c2bead}
+.duel button{background:#243d37;border:1px solid #b79b65;color:#ffe8b8}
+.duel small,.duel footer,.duel #trial-best{color:#dacdb3}
+.duel #trial-best{font-size:14px}
+.duel footer{border-top:1px solid #d9ba7159;margin-top:24px;padding-top:14px}
+@media(max-width:500px){.duel .trial-card .primary{margin-top:16px}}
+body.field-training{background:radial-gradient(ellipse at 45% 10%,#294743,#122626 80%)}
+.field-training>main>header{border-color:#d0a762}
+.field-training>main>header .brand-seal{display:none}
+.field-training>main>header button,.field-training>main>header>a:not(:first-child){background:none;border:0;font-family:var(--brush);color:#f8dfac}
+.field-training .arena,.field-training main .panel{border-radius:0;border-color:#b29867}
+.field-training main .panel{background:linear-gradient(100deg,#132423,#223c38,#132724);border-top-color:#e0b772}
+.field-training main #field-cue{background:#102b29ec;color:#ffe3ab}
+.field-training #zone{background:repeating-linear-gradient(-55deg,#337f6c 0 5px,#3c927c 5px 8px);border-inline:1px solid #98e8c9}
+.field-training #gold{background:linear-gradient(#e7ad4d,#ffe997,#e6a94e);border-inline:1px solid #fff2c3}
+.field-training #meter{border-radius:2px;border:1px solid #b7975c;background:#0c1a19}
+.field-training #aim .aim-readout{flex-direction:row;align-items:center}
+.field-training #aim #power{color:#f3cb83}
+.field-training #routes button,.expedition #targets button{background:#162a26;color:#fff2d6;border-color:#937847}
+.field-training #routes button[aria-pressed=true],.expedition #targets button[aria-pressed=true]{background:#414935;border-color:#efc77f;color:#ffe5aa}
+.field-training dialog,.expedition dialog#journey{background:linear-gradient(145deg,#203d3b,#122421);border:1px solid #c39f5c;border-radius:2px;outline:1px solid #bfa87966;outline-offset:-6px}
+.field-training dialog::backdrop{background:#081514ba;backdrop-filter:blur(4px)}
+.field-training #book-grid button,.expedition .escort-choice button,.expedition #sheet-actions button{background:#102725;border:1px solid #9a8359;border-radius:1px}
+.expedition .escort-choice button[aria-pressed=true]{background:linear-gradient(115deg,#f5eacf,#e4ce9f);border-color:#e3b363;box-shadow:inset 0 0 0 3px #f6e9ca,inset 0 0 0 4px #a77a4766;color:#732b19}
+.expedition .escort-choice button[aria-pressed=true] small{color:#413c2d}
+.expedition #sheet-title{color:#fff0cf}
+.expedition #sheet-note{color:#e6d9ba}
+.expedition #sheet-content{overflow:auto;justify-content:safe center}
+.expedition #sheet-actions{border-color:#d6ab633d}
+.duel .trial-card .primary,.field-training #aim #draw,.field-training #done-actions .primary,.expedition #sheet-actions .primary{
+ border:1px solid #edbc78;background:linear-gradient(#af3f25,#b5422a 40%,#89291d);box-shadow:inset 0 0 0 3px #943720,inset 0 0 0 4px #ffda8e74;
+ clip-path:var(--cut);text-shadow:0 1px 3px #541610;color:#fff3d9;letter-spacing:.055em
+}
+@media(max-width:600px){
+ .field-training>main>header>a:first-child{font-size:25px;margin-right:auto}
+ .field-training>main>header button,.field-training>main>header>a:not(:first-child){font-size:clamp(13px,3.65vw,16px);padding-inline:5px}
+ .field-training #aim #draw{font-size:19px}
+ .field-training #aim .aim-readout{flex-direction:row;margin:0;gap:3px}
+}
+@media(max-height:580px){
+ .field-training #journey #sheet-title{font-size:22px;margin:3px 0 4px}
+ .field-training #journey #sheet-note{font-size:13px;line-height:1.35;margin-bottom:5px}
+ .field-training #journey #sheet-actions{margin-top:4px;padding-top:6px}
+}
+.field-training>main>header>a:not(:first-child){display:inline-flex;align-items:center}
+.field-training .field-heading{background:linear-gradient(#132325df,transparent 120%);text-shadow:0 1px 3px #08100fbf}
+.expedition #journey:has(.escort-route){height:fit-content;margin:auto}
+.expedition #journey:has(.escort-route) #sheet-content{flex:none;margin:4px 0 14px}
+.expedition #journey:has(.escort-route) .escort-route{color:#ffdf9e;min-height:48px}
+@media(max-height:480px){
+ .expedition #journey:has(.escort-route) #sheet-content{flex:1 1 auto;gap:3px;margin:0}
+ .expedition #journey:has(.escort-route) .escort-route{min-height:30px}
+ .duel main{padding-block:10px}
+ .duel nav{padding-bottom:6px}
+ .duel .eyebrow{margin-top:12px;font-size:14px}
+ .duel h1{font-size:34px;margin:2px 0}
+ .duel .intro{font-size:16px}
+ .duel .trial-card{margin:12px 0 22px;padding:13px 20px}
+ .duel .trial-card h2{font-size:24px;margin:2px 0}
+ .duel .trial-card small{font-size:15px}
+ .duel .trial-card p{line-height:1.45}
+ .field-training #book{overflow:auto}
+}

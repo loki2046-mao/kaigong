@@ -42,6 +42,19 @@ export function zoneAt(bow,draw=makeDraw()){
 export function advanceDraw(draw,bow,dt,holding=true){
  draw.elapsed+=dt;if(!holding)return false;
  let gain=bow.gain;if(bow.wind)gain-=bow.wind*(.55+.45*Math.sin(draw.elapsed*2.6+bow.phase));
+ // The two opening rhythm encounters allow waiting for a new opening
+ // without a forced release. Sweep back across the same visible band.
+ if(bow.rhythm){
+   const z=zoneAt(bow,draw);
+   const lo=Math.max(0,z.min-4),hi=Math.min(100,z.max+4);
+   const movingBack=!!draw.returning;
+   const rate=draw.raw<lo?gain:Math.min(gain,(hi-lo)/1.24);
+   draw.raw+=rate*dt*(movingBack?-1:1);
+   if(draw.raw>=hi){draw.raw=2*hi-draw.raw;draw.returning=true;}
+   else if(movingBack&&draw.raw<=lo){draw.raw=2*lo-draw.raw;draw.returning=false;}
+   draw.power=draw.raw;
+   return draw.returning&&!movingBack;
+ }
  draw.raw+=gain*dt;let rebounded=false;
  if(bow.type==='stubborn'&&!draw.rebound&&draw.raw>=57){draw.raw-=11;draw.rebound=true;rebounded=true;}
  draw.power=Math.max(0,draw.raw+bow.wobble*Math.sin(draw.elapsed*9));return rebounded;

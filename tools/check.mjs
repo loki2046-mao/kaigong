@@ -22,7 +22,7 @@ const linkedomPath=process.env.KG_DOM_PATH || 'linkedom';
 if(linkedomPath){
  const {parseHTML}=await import(linkedomPath);
  function harness(search=''){
-  const {window,document}=parseHTML(readFileSync(new URL('../index.html',import.meta.url),'utf8'));
+  const {window,document}=parseHTML(readFileSync(new URL('./fixtures/classic.html',import.meta.url),'utf8'));
   let callback,time=0;const saved=new Map();const paint=new Proxy({}, {get:()=>()=>{},set:()=>true});
   document.querySelectorAll('canvas').forEach(c=>c.getContext=()=>paint);
   document.querySelectorAll('button').forEach(b=>{b.focus=()=>{};b.setPointerCapture=()=>{}});

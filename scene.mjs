@@ -127,7 +127,8 @@ export function drawScene(g,f){
 
  const targetKick=arrived&&cheer&&!reduced?Math.sin(impactAge*48)*3*Math.exp(-impactAge*14):0;
  g.save();g.translate(targetKick,0);
- if(f.paintTarget){f.paintTarget(g,{x:tx,y:ty,radius,base,arrived,hit:cheer,impactAge,reduced,shotY:mapY(f.shot?.shotY??target.y)});}else{
+ let continuation;
+ if(f.paintTarget){continuation=f.paintTarget(g,{x:tx,y:ty,radius,base,arrived,hit:cheer,impactAge,reduced,shotY:mapY(f.shot?.shotY??target.y)});}else{
  oval(g,tx,base+6,30,5,'#65412744');line(g,tx,ty+radius*.7,tx+radius*.55,base+4,'#8c603b',5);line(g,tx-radius*.35,ty+radius*.65,tx-radius*.85,base+4,'#6e452b',7);line(g,tx+radius*.35,ty+radius*.65,tx+radius*.85,base+4,'#6e452b',7);line(g,tx-radius*.7,base-30,tx+radius*.7,base-30,'#795133',5);
  if(b?.type==='willow'){
    line(g,tx,ty+radius,tx,ty-radius*2,'#65784a',3);oval(g,tx,ty,radius*.44,radius,'#668244');
@@ -153,9 +154,22 @@ export function drawScene(g,f){
  if(f.campMemories>=1){g.save();g.globalAlpha=.85;line(g,17,base+38,17,base+94,'#71563c',3);g.fillStyle='#a34e3d';g.beginPath();g.moveTo(17,base+38);g.lineTo(55,base+42);g.lineTo(43,base+53);g.lineTo(17,base+55);g.fill();g.restore();}
  if(outcome&&f.shot){
    const from={x:x+(f.character==='female'?108:ride?90:92),y:y-h*(f.character==='female'?(ride?.80:.67):(ride?.72:.58))};
-   const hit=outcome==='good'||outcome==='perfect'||!!f.obstacleHit,pass=hit&&f.projectileMode==='through',pose=arrowPose(from,{x:f.shot.x,y:mapY(f.shot.shotY),flight:f.shot.flight},age,hit&&!pass,base+12);if(hit&&f.projectileMode==='fall'&&pose.arrived){const fallAge=Math.max(0,age-f.shot.flight);pose.x+=Math.min(70,fallAge*80);pose.y=Math.min(base+10,pose.y+fallAge*fallAge*420);pose.angle+=Math.min(1.1,fallAge*2);pose.grounded=pose.y>=base+10;}
-   // Misses cross the target plane and keep travelling. A low shot settles on the ground.
-   if((hit&&!pass)||pose.x<1050)paintArrow(g,pose.x+(hit&&pose.arrived?targetKick:0),pose.y,pose.angle,{embedded:hit&&!pass&&f.projectileMode!=='fall'&&pose.arrived||pose.grounded,age:impactAge,reduced:reduced||pose.grounded,trail:!reduced&&!pose.arrived&&!pose.grounded});
+   const hit=outcome==='good'||outcome==='perfect'||!!f.obstacleHit;
+   const fall=f.projectileMode==='fall'||continuation?.fall,pass=hit&&f.projectileMode==='through'&&!fall;
+   const contact={x:f.shot.x,y:mapY(f.shot.shotY),flight:f.shot.flight};
+   let pose=arrowPose(from,contact,age,hit&&!pass,base+12);
+   // A target can supply a second contact. Retain the original impact clock
+   // for the debris, but draw just one projectile along the new segment.
+   const crossing=pass&&pose.arrived&&continuation?.gap>0;
+   if(crossing){
+     pose=arrowPose(contact,{x:contact.x+continuation.gap,y:contact.y,flight:continuation.flight},impactAge,false,base+12);
+     pose.arrived=true;
+   }else if(hit&&fall&&pose.arrived){
+     const fallAge=Math.max(0,impactAge);
+     pose.x+=Math.min(70,fallAge*80);pose.y=Math.min(base+10,pose.y+fallAge*fallAge*420);
+     pose.angle+=Math.min(1.1,fallAge*2);pose.grounded=pose.y>=base+10;
+   }
+   if(((hit&&!pass)||pose.x<1050)&&!(crossing&&reduced))paintArrow(g,pose.x+(hit&&pose.arrived?targetKick:0),pose.y,pose.angle,{embedded:hit&&!pass&&!fall&&pose.arrived||pose.grounded,age:impactAge,reduced:reduced||pose.grounded,trail:!reduced&&(!pose.arrived||crossing)&&!pose.grounded});
    if(hit&&pose.arrived&&impactAge<.24&&!reduced){
      for(let i=0;i<7;i++){const a=-Math.PI*.8+i*.37,r=impactAge*(45+i*12);g.globalAlpha=Math.max(0,1-impactAge/.24);line(g,tx+Math.cos(a)*r,pose.y+Math.sin(a)*r,tx+Math.cos(a)*r+3,pose.y+Math.sin(a)*r+2,'#d6b17c',1.5);}g.globalAlpha=1;
    }

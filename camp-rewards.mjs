@@ -7,7 +7,7 @@ QUESTS.push(
 export function questAvailable(p,q){return !q.requires||!!p.quests?.[q.requires]?.claimed;}
 export function chapterStars(profile,index){return Math.max(profile.bestChapters?.[index]?.stars||0,chapterScore(profile.records,index)?.stars||0);}
 export function titlesFor(p){return ['初入军营',...Object.values(p.honors||{}).map(h=>h.rank),...QUESTS.filter(q=>p.quests?.[q.id]?.claimed).map(q=>q.reward),...(Array.from({length:12},(_,i)=>chapterStars(p,i)).some(n=>n===3)?['三星彩弓']:[]),...(p.progress?.complete?['封帅归来']:[])];}
-export function questHit(p,result,kind,mounted){if(!result.hit)return;for(const q of QUESTS){const state=p.quests?.[q.id];if(state&&!state.claimed&&(q.kind===kind||q.kind==='perfect'&&result.kind==='perfect'||q.kind==='mounted'&&mounted))state.count=Math.min(q.goal,(state.count||0)+1);}}
+export function questHit(p,result,kind,mounted){if(!result.hit)return;for(const q of QUESTS){const state=p.quests?.[q.id];if(state&&!state.claimed&&(q.kind===kind||q.kind==='jar'&&result.brokenJars>0||q.kind==='perfect'&&result.kind==='perfect'||q.kind==='mounted'&&mounted))state.count=Math.min(q.goal,(state.count||0)+(q.kind==='jar'?result.brokenJars||1:1));}}
 
 const gifts={cook:'relic-1-2',guard:'relic-3-7',coach:'relic-3-0',cook2:'relic-0-1',guard2:'relic-2-2',coach2:'relic-5-2'};QUESTS.forEach(q=>q.gift=gifts[q.id]);
 QUESTS.push({id:'scribe',npc:'书吏温简',title:'记下三次神射',story:'让我把三次正中靶心写进军中手记。',kind:'perfect',goal:3,reward:'笔下有名',gift:'relic-5-2'});
