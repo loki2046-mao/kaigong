@@ -1,0 +1,38 @@
+/* Give the portrait facsimile the available space without changing the
+   legacy report's other pages or intercepting the full-screen reader. */
+:is(#history-decree,#finale-dialog) .kg-document:not([hidden]){
+  display:grid;place-items:center;container-type:size;min-height:0;min-width:0;
+  padding:0;margin:0;border:0;background:transparent;
+}
+#history-decree .kg-document:not([hidden]){flex:1 1 0;width:100%}
+/* The anonymous block inside <details> does not resolve percentage heights. */
+#finale-dialog .finale-scroll[open]{position:relative}
+#finale-dialog .finale-scroll[open]>.kg-document{position:absolute;inset:0;width:100%;height:100%}
+:is(#history-decree,#finale-dialog,#result-dialog) .kg-document .kg-edict-thumb{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto;border:0;box-shadow:none;padding:0;outline-offset:2px;
+  max-width:100%;max-height:100%;min-width:0;min-height:0;gap:6px;
+  color:#fce2a9;background:transparent;font:16px/1.35 var(--face,KaigongDisplay,serif);
+  cursor:zoom-in;
+}
+:is(#history-decree,#finale-dialog,#result-dialog) .kg-document .kg-edict-thumb::after{
+  content:"点按展卷";display:block;flex:none;letter-spacing:.16em;
+}
+:is(#history-decree,#finale-dialog,#result-dialog) .kg-document .kg-edict-thumb>.kg-manuscript{
+  display:block;flex:none;position:static;inset:auto;aspect-ratio:3/4;
+  height:auto;width:100%;min-height:0;max-height:none;max-width:100%;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  object-fit:contain;pointer-events:none;
+}
+:is(#history-decree,#finale-dialog) .kg-document .kg-edict-thumb{
+  width:min(100cqw,calc((100cqh - 30px)*.75),550px);
+}
+.ink-court #result-dialog.report-paged[data-report-page="0"]{
+  width:min(calc(100vw - 20px),clamp(360px,calc((var(--room) - 165px)*.75 + 32px),580px));
+}
+.ink-court #result-dialog.report-paged #chapter-decree.kg-document:not([hidden]):not(.report-suppressed){
+  width:100%;padding:8px 0;
+}
+#result-dialog #chapter-decree.kg-document .kg-edict-thumb{
+  width:min(100%,max(90px,calc((var(--room) - 175px)*.75)),540px);
+}

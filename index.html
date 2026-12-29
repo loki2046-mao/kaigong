@@ -2,86 +2,176 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<title>开弓 · 追风移靶</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="开弓，从伙房借弓到封帅大比，六十关古风射箭历练。">
-<meta name="theme-color" content="#15292b">
-<title>开弓 · 一箭入营</title>
-<link rel="preload" href="fonts/kaigong-title.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/kaigong-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="decree-fonts.css">
-<link rel="stylesheet" href="court-home.css?v=feideng">
+<meta name="theme-color" content="#061725">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'">
+<style>
+@font-face{font-family:KG;src:url(assets/kaigong-full.woff2) format('woff2');font-display:block}
+</style>
+<link href="land.css" rel="stylesheet">
+<link href="edict.css" rel="stylesheet">
+<script src="routing.js"></script><link rel="stylesheet" href="wind-960.css">
 </head>
-<body>
-<svg aria-hidden="true" width="0" height="0" class="motifs" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="cornice" viewBox="0 0 88 88">
-    <path fill="none" stroke="currentColor" d="M1 88V30h12V13h17V1h58M6 68V35h12V18h17V6h33M1 25V1h24M6 21V6h15"/>
-    <path fill="currentColor" d="M29 36l7-7 7 7-7 7zM34 14l15-2-15-2zM14 34l-2 15-2-15z"/>
-  </symbol>
-  <symbol id="flourish" viewBox="0 0 80 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.15">
-      <path d="M4 12h63m-51 0 10-7h20l9 7-9 7H26L16 12ZM3 12l7-4 6 4-6 4-7-4Z"/>
-      <path d="m42 12-7-4-7 4 7 4 7-4Zm13 0 5-4h12m-17 4 5 4h12"/>
-    </g>
-  </symbol>
-  <symbol id="petal" viewBox="0 0 28 23">
-    <path fill="currentColor" d="M12 21C11 16 6 12 2 9Q5 3 13 1L14 6 16 1Q22 2 26 8C20 11 16 15 15 19L14 23Z"/>
-  </symbol>
+<body data-view="home">
+<svg aria-hidden="true" style="width:0;height:0;position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="ring" viewBox="0 0 48 48">
+  <path d="M20 4H9L4 9v11m24-16h11l5 5v11M4 28v11l5 5h11m8 0h11l5-5V28" stroke-width="1" fill="none"/>
+  <path d="M24 1l3 3-3 3-3-3zM24 41l3 3-3 3-3-3z" fill="currentColor" stroke="none"/>
+ </symbol>
+ <symbol id="trim" viewBox="0 0 110 28"><g stroke="currentColor" fill="none" stroke-width="1.45">
+  <path d="M1 14h104m-73 0 11-8h20l11 8-11 8H43zM6 14l9-5 9 5-9 5zM46 14l7-4 7 4-7 4zM58 2h9l11 8h12M58 26h9l11-8h12"/></g>
+  <path d="M101 9l9 5-9 5 3-5zM11 14l4-3 5 3-5 3z" fill="currentColor"/>
+ </symbol>
+ <symbol id="feather" viewBox="0 0 50 16"><path d="M4 8h40m-14 0 10-6h8l-9 6 9 6h-8l-10-6M2 8l11-5-3 5 3 5z" stroke="currentColor" fill="none" stroke-width="1.5"/></symbol>
+</defs>
 </svg>
 <main>
-  <div class="field" aria-hidden="true">
-    <div class="sun"></div><div class="shade"></div>
-    <div class="hero"><div class="warrior"></div></div>
-    <svg class="leaf l1" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <svg class="leaf l2" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <svg class="leaf l3" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <svg class="leaf l4" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <svg class="leaf l5" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <svg class="leaf l6" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <svg class="leaf l7" viewBox="0 0 28 23"><use href="#petal"/></svg>
-    <div class="vignette"></div>
+ <canvas id="world" role="img" aria-label="月下江城，弓手立于屋脊。按住拉弓或在画面上拖动瞄准，松手射箭。"></canvas>
+ <div class="edging" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <nav>
+  <button id="guide" aria-label="玩法说明" title="玩法说明"><svg viewBox="0 0 48 48"><use href="#ring"/><path d="M14 16h20v16H14zM19 16v16m5-11h6m-6 5h6"/></svg></button>
+  <button id="sound" aria-pressed="true" title="音效" aria-label="音效"><svg viewBox="0 0 48 48"><use href="#ring"/><path d="M12 20h5l7-6v20l-7-6h-5z"/><path class="waves" d="M28 19q5 5 0 10m4-14q9 9 0 18"/><path class="muted" d="m29 20 7 8m-7 0 7-8"/></svg></button>
+  <button id="pause" aria-label="暂停" title="暂停"><svg viewBox="0 0 48 48"><use href="#ring"/><path d="M20 15v18m8-18v18" stroke-width="3.5"/></svg></button>
+ </nav>
+ <section id="home">
+  <div id="balances" class="q-wallet"></div>
+  <div class="title">
+    <h1><span>开</span><span>弓</span></h1>
+    <div class="chapter"><b>十二回</b><span>弦起山河</span></div>
   </div>
-  <div class="frame" aria-hidden="true">
-    <svg><use href="#cornice"/></svg><svg><use href="#cornice"/></svg>
-    <svg><use href="#cornice"/></svg><svg><use href="#cornice"/></svg>
+  <div class="launch">
+    <button class="main" id="start"><svg><use href="#trim"/></svg><span id="startLabel">开始历练</span><svg><use href="#trim"/></svg></button>
+    <div class="fair"><button id="joinSolo">单人追月</button><span>灯会</span><button id="joinDuo">同屏争灯</button></div><div class="routes"><button id="choose">选章</button><button id="hard">限箭试炼</button><button id="gallery">收藏</button><button id="camp">营务</button></div>
   </div>
-  <div class="folio">
-    <header>
-      <p class="verses">十二回<span></span>六十关</p>
-      <div class="mark">
-        <h1><span>开</span><span>弓</span></h1>
-        <div class="seal" aria-label="一箭入营"><span>一<br>箭</span><span>入<br>营</span></div>
-      </div>
-      <p class="story">从伙房借弓，到边关授赏。</p>
-    </header>
-    <nav aria-label="选择玩法">
-      <div class="lacquer">
-        <svg class="filigree" aria-hidden="true"><use href="#flourish"/></svg>
-        <a id="enter-game" href="camp.html">开始历练</a>
-        <svg class="filigree" aria-hidden="true"><use href="#flourish"/></svg>
-      </div>
-      <div class="other">
-        <a href="lantern.html" class="night"><div>飞灯擂<small>一箭双响</small></div></a>
-        <a href="trial.html">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h18M7 29h18M9 3v4c0 5 4 6 7 9-3 3-7 4-7 9v4m14-26v4c0 5-4 6-7 9 3 3 7 4 7 9v4"/><path d="M12 8h8l-4 5zm0 18 4-4 4 4z" fill="currentColor"/></svg>
-          <div>三分钟试射<small>和朋友同题较量</small></div>
-        </a>
-        <a href="expedition.html">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 18h22l5-7M5 18 3 7h21l-2 11m-8-11v11m-6-11 2 11m10-11-2 11M3 12h20"/><circle cx="14" cy="23" r="6"/><path d="M8 23h12m-6-6v12m-4-10 8 8m0-8-8 8"/></svg>
-          <div>夜护粮车<small>选打法，护粮归营</small></div>
-        </a>
-      </div>
-    </nav>
+ </section>
+ <section id="game">
+  <div id="impact" aria-hidden="true"></div>
+  <canvas id="danger" aria-hidden="true" hidden></canvas>
+  <header>
+    <div id="stageLabel"><b id="numeral"></b><span id="name"></span></div>
+    <div id="steps"></div><span id="chapter"></span>
+    <div id="health" hidden></div><div id="suitName"></div>
+  </header>
+  <button id="loan" hidden></button><button id="testGuard" hidden></button>
+  <button id="badge" hidden aria-label="进入营务"></button><div id="guideMap"></div><div id="receipt" role="status"></div>
+  <div id="controls">
+   <p id="cue"></p>
+   <div class="board">
+    <button id="arc" aria-label="切换箭路"><svg viewBox="0 0 56 23"><path d="M3 20Q31 -3 52 13m-8-9 8 9-13 1" fill="none" stroke="currentColor" stroke-width="2.3"/></svg><span id="style">平射</span></button>
+    <button class="main" id="fire"><svg><use href="#trim"/></svg><span id="action">按住拉弓</span><svg><use href="#trim"/></svg><i id="tension"></i></button>
+    <div id="total"><span id="stock">目标</span><strong id="count"></strong></div>
+   </div>
   </div>
-  <div class="foot">
-    <details class="note">
-      <summary>存档与访问说明</summary>
-      <div class="paper">
-        <p>手机、电脑均可玩。进度保存在当前浏览器。建议在同一浏览器打开这个固定网址。</p>
-        <footer class="credits">制作 · 赛博小熊猫 Loki <span>·</span> <a href="https://github.com/loki2046-mao/kaigong" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a></footer>
-      </div>
-    </details>
-    <p>赛博小熊猫 Loki</p>
+ </section>
+ <section id="end">
+   <div id="award">
+    <p id="outcome"></p>
+    <h2 id="honour"></h2>
+    <button id="readEdict" hidden>展开封赏圣旨</button>
+    <div id="record"></div><div id="checklist"></div>
+    <div id="payout"></div><p id="review"></p>
+    <button id="again" class="main">再试一次</button>
+    <button id="returnCamp" class="secondary">回营</button><button id="bonus" class="secondary" hidden>再战</button><button id="exit" class="secondary">回到首页</button>
+   </div>
+ </section>
+ <dialog id="menu">
+  <h2 id="heading"></h2>
+  <div id="rules">
+    <p><b>瞄准</b>按住拉弓，金线穿过目标时松手。也可以直接在画面上拖动瞄准，或轻点两次出箭。</p>
+    <p><b>开花</b>看到花心，等箭飞到花心再点一下。光圈内的目标会一起击破。</p>
+    <p><b>变招</b>第八关起点「平射」切换高抛，越过墨灯。打中金灯能引燃与它相连的目标。</p>
+    <p><b>护身</b>主线第八关起，墨灯会爆炸，直击木盾会反弹。预警时点画面或按空格格挡。生命耗尽，重新打本关。每关恢复生命和护甲。</p>
+    <p><b>过关</b>主线不限箭，逐箭保存。限箭试炼每关一箭，双花阵两箭。</p>
+    <p id="stars"></p><p>每五关评一次星，过关收获可在「营务」查看。自由练习不计星、不发奖。</p><div class="keys">空格拉弓或开花　·　Esc 收弓或暂停</div>
   </div>
+  <p id="brief"></p><div id="options"></div><button class="main" id="resume">继续</button>
+  
+  <button class="secondary" id="leave">回到首页</button>
+ </dialog>
+ <p id="error" hidden role="alert"></p><p id="loading">展开山河绘卷…</p>
 </main>
-<script defer src="boot.2f99f4cba7aa.js" data-game-entry="home.70aa8d578e66.mjs" data-extra-entry="visit-stats.76e73f241309.mjs"></script>
-</body></html>
+
+<div id="moon">
+ <canvas id="range" aria-label="按住拖动，金线穿过红灯或金灯时松手"></canvas>
+ <div class="edging"><i></i><i></i><i></i><i></i></div>
+ <div id="mast">
+   <div id="sign"><strong>开弓</strong><em>追月</em></div>
+   <div id="day"></div>
+ </div>
+ <div id="counting"><div><b id="tally">0</b> 分</div><div id="quiver"></div><div id="pace"></div></div>
+ <div id="tools">
+  <button id="book" aria-label="弓手印谱">
+   <svg viewBox="0 0 40 40"><path d="M10 8h21v25H10c-5 0-5-6 0-6h21M7 30V11q0-3 4-3m3 0v19m5-13h7m-7 5h4"/></svg><small>印谱</small>
+  </button>
+  <button id="rest" aria-label="暂停与玩法">
+   <svg viewBox="0 0 40 40"><path d="M10 12h21M7 20h22M11 28h21"/></svg><small>菜单</small>
+  </button>
+ </div>
+ <div id="legend"></div>
+ <div id="impact9" role="status" hidden><strong></strong><span></span></div>
+ <div id="deck">
+  <div id="prompt"></div>
+  <div id="hands">
+   <button id="power"><span></span><small></small></button>
+   <button id="loose" class="main"><svg><use href="#trim"/></svg><span>按住拉弓</span><svg><use href="#trim"/></svg></button>
+   <button id="duel"><span>上马</span><small>切换骑射</small></button>
+  </div>
+ </div>
+ <div id="memo" hidden></div>
+ <div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true"></section></div>
+ <div id="veil">提弓上城楼…</div>
+</div>
+<div id="duo" data-phase="ready">
+ <canvas id="duelField" aria-label="双弓争灯，同向射远靶，验靶时空心菱形标示松手时瞄点，实心圆表示实际落点"></canvas>
+ <div class="edging"><i></i><i></i><i></i><i></i></div>
+ <div id="twintop">
+   <button id="exitDuo">‹ 首页</button>
+   <div class="twTitle"><strong id="title9">双弓争灯</strong><div id="rounds"></div></div>
+   <button id="twinMenu">规则</button>
+ </div>
+ <div class="scores">
+   <div class="blue"><b>青羽</b><span id="sum0">0</span> 灯<small id="state0"></small></div>
+   <div class="red"><b>赤枭</b><span id="sum1">0</span> 灯<small id="state1"></small></div>
+ </div>
+ <div id="roundPhrase" role="status"></div>
+ <div id="intro">
+   <div id="formats" role="group" aria-label="赛制">
+     <button data-mode="classic">五回争灯</button><button data-mode="speed">快箭夺灯</button><button data-mode="band">穿金环</button><button data-mode="moving">追风移靶</button>
+   </div>
+   <span id="brief9"></span>
+ </div>
+ <div id="twActions">
+   <div id="message9"></div>
+   <div class="row9" id="startModes"><button class="main blueBg" id="robot">单人战副将</button><button class="main" id="together">双人同屏</button></div>
+   <div class="row9" id="pads" hidden><button class="main blueBg" id="pad0">青羽拉弓</button><button class="main" id="pad1">赤枭拉弓</button></div>
+   <div class="row9" id="again9" hidden><button id="reset9" class="main blueBg">换赛制</button><button id="print9">存战报</button><button id="redo9" class="main">再来一局</button></div>
+ </div>
+ <section id="recap" hidden>
+   <div id="verdict"><span id="result9"></span><button id="repeat9" hidden>重看移靶</button></div>
+   <div id="arrows9" role="group" aria-label="切换弓手验靶">
+     <button class="blue" id="review0"></button><button class="red" id="review1"></button>
+   </div>
+   <div id="detail9" aria-live="polite"></div>
+   <div id="paging9"><button id="prior9" hidden>‹ 上一回</button><button id="next9" class="main">下一回</button></div>
+ </section>
+ <button id="history9" hidden>逐箭复盘 ›</button>
+ <div id="cover9" hidden><section><h2 id="ruleTitle">双弓争灯</h2>
+  <p id="rules9"></p>
+  <p>青羽按 A 拉弓，S、D 调左右。赤枭按 L 拉弓，J、K 调左右。也可按住对应的拉弓键，拖动调弓，松手出箭。</p>
+  <p>蓝弧和橙角只示弓向。旗尾朝哪儿，箭就往哪儿偏。弓没拉满会射低，持弓太久手会抖。</p>
+  <p>验靶时选弓手看这一箭。空心菱形是松手时瞄准的位置，实心圆是落点。无风环数已计入下坠。靶面每一环的宽度为一格。</p>
+  <button id="resume9" class="main">继续</button><button id="home9">回到首页</button></section></div>
+ <div id="loading9">校场备弓…</div>
+</div>
+
+
+<img hidden id="city" src="assets/river-night.webp" alt="">
+<script src="wind-960.js" type="module"></script>
+<footer class="credits"><a style="display:inline" href="/insights" target="_blank" rel="noopener">统计</a></footer>
+<style>
+.credits{position:fixed;z-index:6;right:0;bottom:env(safe-area-inset-bottom);display:flex;gap:10px;font:12px KG,serif;color:#fff1cc;background:#07151999;padding:2px 8px;pointer-events:auto}
+.credits a{color:inherit}.credits p,.credits details,.credits>a:first-of-type,body:not([data-view=home]) .credits{display:none}
+.credits details+*+a:first-of-type{display:inline}
+</style><script type="module" src="visit-stats.76e73f241309.mjs"></script></body></html>

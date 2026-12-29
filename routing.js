@@ -1,0 +1,1 @@
+const q=new URLSearchParams(location.search);if(/^\/camp(?:\.html)?$/.test(location.pathname)&&(q.has('story')||q.has('classic')||q.get('mode')==='trial'))location.replace('/classic.html'+location.search+location.hash)

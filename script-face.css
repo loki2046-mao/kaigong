@@ -1,0 +1,2 @@
+@font-face{font-family:KG;src:url(assets/kaigong-full.woff2) format('woff2');font-display:block}
+html body, html body :is(*,button,input,textarea,select),html body ::before,html body ::after{font-family:KG,serif!important;font-synthesis:none}

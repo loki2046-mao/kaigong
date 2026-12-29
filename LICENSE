@@ -1,21 +1,22 @@
-MIT License
-
+《开弓》非商业使用许可 1.0
+Kaigong Noncommercial License 1.0
 Copyright (c) 2026 赛博小熊猫 Loki
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+一、适用范围
+本许可自本仓库首次包含本许可的提交起，适用于权利人有权许可且未另行标明许可的新增代码、文档、游戏画面、音效和其他原创内容，以及对既有内容新增的原创修改。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+二、非商业使用
+在遵守本许可的前提下，允许免费游玩、学习、研究、复制、修改及非商业性展示和再分发，包括免费且无商业目的的个人部署。再分发时须保留作者署名、版权声明、本许可全文及第三方声明，并清楚标注所作修改。受本许可约束的部分在再分发后仍受本许可约束。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+三、禁止商业使用
+未经权利人另行书面许可，禁止将本许可覆盖的内容或其修改版本全部或部分用于直接或间接获取商业利益的活动，包括但不限于：
+- 出售、出租、付费下载、付费访问、会员权益或游戏内购；
+- 广告变现、商业赞助、品牌推广、商业引流或获客；
+- 用于收费课程、商业产品或服务、客户项目交付、换皮发行或商业平台运营。
+免费提供给最终用户不当然构成非商业使用。公开源代码不代表授予商业使用权。
+
+四、既有许可与第三方权利
+本许可不追溯改变已按 MIT 许可发布的代码及其既有授权。可参见提交 e846afac77ca639ae887c7d90fdb43bc48b129cf 和 LICENSE-MIT.txt。字体、第三方音效、依赖及其他另有许可的内容继续依各自条款使用。本许可不限制法律允许的无须许可的使用，也不授予商标权或代言权。
+
+五、其他
+违反许可条件的，本许可授予的使用权终止。在法律允许的范围内，内容按现状提供，不提供任何保证，权利人不对因使用内容而产生的损失承担责任。未明确授予的权利均予保留。
