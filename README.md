@@ -2,7 +2,13 @@
 
 赛博小熊猫 Loki 制作的古风射箭小游戏。按住拉弓，判断风向和靶速，松手放箭。
 
-**源码公开，仅限非商业使用。** 新增内容禁止广告变现、收费发行、商业引流和换皮商用。商业使用须事先取得书面授权。详见 [非商业使用许可](LICENSE)。
+**源码公开 · 非商业授权 · 美术资产保留版权**
+
+| 使用场景 | 授权范围 |
+| --- | --- |
+| [程序源码](LICENSE) | 可学习、修改和非商业分享，须保留署名与许可。广告变现、内购、商业交付与换皮商用须另获书面授权。 |
+| [美术资产](ARTWORK.md) | 可本地运行游戏、非商业分享实机截图与战报。复用角色、场景、装备或整套美术另行发行，须另获书面授权。 |
+| 第三方与历史内容 | 按各自已有许可使用，详见下方「权利与来源」。 |
 
 [国内试玩](https://kaigong.hiloki.cn/) · [国际试玩](https://kaigong-loki.pages.dev/) · [双弓争灯](https://kaigong-loki.pages.dev/#twin) · [五箭追月](https://kaigong-loki.pages.dev/#moon)
 
@@ -21,7 +27,7 @@
 
 ## 权利与来源
 
-此前按 MIT 发布的代码仍适用[原许可](LICENSE-MIT.txt)，参见 [7.0.1 快照](https://github.com/loki2046-mao/kaigong/tree/e846afac77ca639ae887c7d90fdb43bc48b129cf)。字体见 [Ma Shan Zheng](fonts/OFL-MaShanZheng.txt) 和 [霞鹜文楷](fonts/OFL-LXGWWenKai.txt)，第三方音效见[来源记录](audio/SOURCES.md)。这些材料继续适用各自许可。
+此前按 MIT 发布的代码仍适用[原许可](LICENSE-MIT.txt)。已按非商业使用许可 1.0 授予的权利不受影响。字体见 [Ma Shan Zheng](fonts/OFL-MaShanZheng.txt) 和 [霞鹜文楷](fonts/OFL-LXGWWenKai.txt)，第三方音效见[来源记录](audio/SOURCES.md)。这些材料继续适用各自许可。
 
 ## 作者与相关作品
 

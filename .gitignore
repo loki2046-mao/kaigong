@@ -9,3 +9,33 @@ qa/
 backups/
 
 .private/
+
+# Local artwork masters and retired exports
+/art/backup/
+/art/bean-atlas-v1.png
+/art/bg-camp.jpg
+/art/bg-camp.png
+/art/ui-arrow.png
+/art/ui-btn-ink.jpg
+/art/ui-hero-0.png
+/art/ui-hero-1.png
+/art/ui-hero-2.png
+/art/ui-hero-rest-0.png
+/art/ui-hero-rest-1.png
+/art/ui-hero-rest-2.png
+/art/ui-hero-rest-v2-0.png
+/art/ui-hero-rest-v2-1.png
+/art/ui-hero-rest-v2-2.png
+/art/ui-hero-v2-0.png
+/art/ui-hero-v2-1.png
+/art/ui-hero-v2-2.png
+/art/ui-paper.jpg
+/art/ui-qian.jpg
+/art/ui-target-p8.png
+/art/ui-target.jpg
+/art/ui-target.png
+*.psd
+*.psb
+*.kra
+*.procreate
+*.xcf
